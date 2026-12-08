@@ -11,6 +11,3 @@ An edge-AI biometric token management system running fully offline on an STM32F4
 * **Hardware:** STM32F446RET6 Microcontroller
 * **Firmware & Tools:** Embedded C, STM32CubeMX, STM32CubeIDE, STM32 HAL
 * **Edge AI:** INT8-Quantized CNN
-
-## License
-Copyright © 2026 Manthan Jain. All Rights Reserved.
