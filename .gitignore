@@ -1,0 +1,12 @@
+# Compiled build outputs
+Debug/
+Release/
+
+# Local IDE & debugger settings
+.settings/
+*.launch
+.mxproject
+.vscode/
+
+# X-CUBE-AI temporary cache
+.ai/

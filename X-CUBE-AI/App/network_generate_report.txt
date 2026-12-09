@@ -1,0 +1,192 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2026-10-15 07:24:28
+Parameters            : generate --target stm32f4 --name network -m C:/Users/Aditya/DATA/MIT/SEM5/ESRTOS/bankToken/tiny_face_model_int8.tflite --compression none --verbosity 1 --workspace C:/Users/Aditya/AppData/Local/Temp/mxAI_workspace1022844457375003713235868563174562 --output C:/Users/Aditya/.stm32cubemx/network_output
+
+Exec/report summary (generate)
+------------------------------------------------------------------------------------------------------------------------------------
+model file         :   C:\Users\Aditya\DATA\MIT\SEM5\ESRTOS\bankToken\tiny_face_model_int8.tflite                                   
+type               :   tflite                                                                                                       
+c_name             :   network                                                                                                      
+compression        :   none                                                                                                         
+options            :   allocate-inputs, allocate-outputs                                                                            
+optimization       :   balanced                                                                                                     
+target/series      :   stm32f4                                                                                                      
+workspace dir      :   C:\Users\Aditya\AppData\Local\Temp\mxAI_workspace1022844457375003713235868563174562                          
+output dir         :   C:\Users\Aditya\.stm32cubemx\network_output                                                                  
+model_fmt          :   ss/sa per channel                                                                                            
+model_name         :   tiny_face_model_int8                                                                                         
+model_hash         :   0xdf5c2a5add089b8bda35107099074674                                                                           
+params #           :   401,856 items (392.53 KiB)                                                                                   
+------------------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_keras_tensor0', int8(1x112x112x3), 36.75 KBytes, QLinear(0.007843132,0,int8), activations   
+output 1/1         :   'gemm_7', int8(1x128), 128 Bytes, QLinear(0.002177726,-5,int8), activations                                  
+macc               :   610,112                                                                                                      
+weights (ro)       :   402,464 B (393.03 KiB) (1 segment) / -1,204,960(-75.0%) vs float model                                       
+activations (rw)   :   38,520 B (37.62 KiB) (1 segment) *                                                                           
+ram (total)        :   38,520 B (37.62 KiB) = 38,520 + 0 + 0                                                                        
+------------------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - tiny_face_model_int8
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+m_id   layer (type,original)                          oshape                  param/size             macc                    connected to   | c_size          c_macc              c_type               
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+0      serving_default_keras_tensor0 (Input, )        [b:1,h:112,w:112,c:3]                                                                 | +248(+100.0%)   +169,352(+100.0%)   Conv2D_[0]           
+       conv2d_0 (Conv2D, CONV_2D)                     [b:1,h:28,w:28,c:8]     224/248             169,352   serving_default_keras_tensor0   | -248(-100.0%)   -169,352(-100.0%)   
+       nl_0_nl (Nonlinearity, CONV_2D)                [b:1,h:28,w:28,c:8]                           6,272                        conv2d_0   |                 -6,272(-100.0%)     
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+1      conv2d_1 (Conv2D, DEPTHWISE_CONV_2D)           [b:1,h:14,w:14,c:8]     80/104               14,120                         nl_0_nl   |                                     Pad_/Conv2D_[1, 2]   
+       nl_1_nl (Nonlinearity, DEPTHWISE_CONV_2D)      [b:1,h:14,w:14,c:8]                           1,568                        conv2d_1   |                 -1,568(-100.0%)     
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+2      conv2d_2 (Conv2D, CONV_2D)                     [b:1,h:14,w:14,c:16]    144/192              25,104                         nl_1_nl   |                                     Conv2D_[3]           
+       nl_2_nl (Nonlinearity, CONV_2D)                [b:1,h:14,w:14,c:16]                          3,136                        conv2d_2   |                 -3,136(-100.0%)     
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+6      reshape_6 (Reshape, RESHAPE)                   [b:1,c:3136]                                                                nl_2_nl   |                                     
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+7      functional_1_dense_1_MatMul1 (Placeholder, )   [b:128,c:3136]          401,408/401,408                                               | +512(+0.1%)     +401,536(+100.0%)   Dense_[o][4]         
+       gemm_7 (Gemm, FULLY_CONNECTED)                 [b:1,c:128]                                 401,536                       reshape_6   |                 -401,536(-100.0%)   
+                                                                                                             functional_1_dense_1_MatMul1   | 
+------ ---------------------------------------------- ----------------------- ----------------- --------- ------------------------------- --- --------------- ------------------- -------------------- 
+model/c-model: macc=621,088/610,112 -10,976(-1.8%) weights=401,952/402,464 +512(+0.1%) activations=--/38,520 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : tiny_face_model_int8
+c-name                : network
+c-node #              : 5
+c-array #             : 18
+activations size      : 38520 (1 segment)
+weights size          : 402464 (1 segment)
+macc                  : 610112
+inputs                : ['serving_default_keras_tensor0_output']
+outputs               : ['gemm_7_output']
+
+C-Arrays (18)
+------ -------------------------------------- --------------- ------------------------- ----------- --------- 
+c_id   name (*_array)                         item/size       domain/mem-pool           c-type      comment   
+------ -------------------------------------- --------------- ------------------------- ----------- --------- 
+0      conv2d_0_bias                          8/32            weights/weights           const s32             
+1      conv2d_0_output                        6272/6272       activations/**default**   s8                    
+2      conv2d_0_scratch0                      652/652         activations/**default**   s8                    
+3      conv2d_0_weights                       216/216         weights/weights           const s8              
+4      conv2d_1_bias                          8/32            weights/weights           const s32             
+5      conv2d_1_output                        1568/1568       activations/**default**   s8                    
+6      conv2d_1_pad_before_output             7200/7200       activations/**default**   s8                    
+7      conv2d_1_scratch0                      297/297         activations/**default**   s8                    
+8      conv2d_1_weights                       72/72           weights/weights           const s8              
+9      conv2d_2_bias                          16/64           weights/weights           const s32             
+10     conv2d_2_output                        3136/3136       activations/**default**   s8                    
+11     conv2d_2_scratch0                      192/192         activations/**default**   s8                    
+12     conv2d_2_weights                       128/128         weights/weights           const s8              
+13     gemm_7_bias                            128/512         weights/weights           const s32             
+14     gemm_7_output                          128/128         activations/**default**   s8          /output   
+15     gemm_7_scratch0                        3776/7552       activations/**default**   s16                   
+16     gemm_7_weights                         401408/401408   weights/weights           const s8              
+17     serving_default_keras_tensor0_output   37632/37633     activations/**default**   s8          /input    
+------ -------------------------------------- --------------- ------------------------- ----------- --------- 
+
+C-Layers (5)
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+c_id   name (*_layer)        id   layer_type   macc     rom      tensors                                   shape (array id)         
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+0      conv2d_0              0    Conv2D       169352   248      I: serving_default_keras_tensor0_output   int8(1x112x112x3) (17)   
+                                                                 S: conv2d_0_scratch0                                               
+                                                                 W: conv2d_0_weights                       int8(8x3x3x3) (3)        
+                                                                 W: conv2d_0_bias                          int32(8) (0)             
+                                                                 O: conv2d_0_output                        int8(1x28x28x8) (1)      
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+1      conv2d_1_pad_before   1    Pad          0        0        I: conv2d_0_output                        int8(1x28x28x8) (1)      
+                                                                 O: conv2d_1_pad_before_output             int8(1x30x30x8) (6)      
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+2      conv2d_1              1    Conv2D       14120    104      I: conv2d_1_pad_before_output             int8(1x30x30x8) (6)      
+                                                                 S: conv2d_1_scratch0                                               
+                                                                 W: conv2d_1_weights                       int8(1x3x3x8) (8)        
+                                                                 W: conv2d_1_bias                          int32(8) (4)             
+                                                                 O: conv2d_1_output                        int8(1x14x14x8) (5)      
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+3      conv2d_2              2    Conv2D       25104    192      I: conv2d_1_output                        int8(1x14x14x8) (5)      
+                                                                 S: conv2d_2_scratch0                                               
+                                                                 W: conv2d_2_weights                       int8(16x1x1x8) (12)      
+                                                                 W: conv2d_2_bias                          int32(16) (9)            
+                                                                 O: conv2d_2_output                        int8(1x14x14x16) (10)    
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+4      gemm_7                7    Dense        401536   401920   I: conv2d_2_output                        int8(1x14x14x16) (10)    
+                                                                 S: gemm_7_scratch0                                                 
+                                                                 W: gemm_7_weights                         int8(128x3136) (16)      
+                                                                 W: gemm_7_bias                            int32(128) (13)          
+                                                                 O: gemm_7_output                          int8(1x128) (14)         
+------ --------------------- ---- ------------ -------- -------- ----------------------------------------- ------------------------ 
+
+
+
+Number of operations per c-layer
+------- ------ --------------------------- --------- ------------ 
+c_id    m_id   name (type)                       #op         type 
+------- ------ --------------------------- --------- ------------ 
+0       0      conv2d_0 (Conv2D)             169,352   smul_s8_s8 
+1       1      conv2d_1_pad_before (Pad)           0   smul_s8_s8 
+2       1      conv2d_1 (Conv2D)              14,120   smul_s8_s8 
+3       2      conv2d_2 (Conv2D)              25,104   smul_s8_s8 
+4       7      gemm_7 (Dense)                401,536   smul_s8_s8 
+------- ------ --------------------------- --------- ------------ 
+total                                        610,112 
+
+Number of operation types
+---------------- --------- ----------- 
+operation type           #           % 
+---------------- --------- ----------- 
+smul_s8_s8         610,112      100.0% 
+
+Complexity report (model)
+------ ------------------------------- ------------------------- ------------------------- -------- 
+m_id   name                            c_macc                    c_rom                     c_id     
+------ ------------------------------- ------------------------- ------------------------- -------- 
+0      serving_default_keras_tensor0   |||||||           27.8%   |                  0.1%   [0]      
+1      conv2d_1                        |                  2.3%   |                  0.0%   [1, 2]   
+2      conv2d_2                        |                  4.1%   |                  0.0%   [3]      
+7      functional_1_dense_1_MatMul1    ||||||||||||||||  65.8%   ||||||||||||||||  99.9%   [4]      
+------ ------------------------------- ------------------------- ------------------------- -------- 
+macc=610,112 weights=402,464 act=38,520 ram_io=0
+ 
+ Requested memory size by section - "stm32f4" target
+ ------------------------------ -------- --------- ------- -------- 
+ module                             text    rodata    data      bss 
+ ------------------------------ -------- --------- ------- -------- 
+ NetworkRuntime1020_CM4_GCC.a     20,316         0       0        0 
+ network.o                           640     1,047   2,296      152 
+ network_data.o                       48        16      88        0 
+ lib (toolchain)*                      0         0       0        0 
+ ------------------------------ -------- --------- ------- -------- 
+ RT total**                       21,004     1,063   2,384      152 
+ ------------------------------ -------- --------- ------- -------- 
+ weights                               0   402,464       0        0 
+ activations                           0         0       0   38,520 
+ io                                    0         0       0        0 
+ ------------------------------ -------- --------- ------- -------- 
+ TOTAL                            21,004   403,527   2,384   38,672 
+ ------------------------------ -------- --------- ------- -------- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f4" target
+  -------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)      % 
+  -------------------------------------------------
+  RT total         24,451   5.7%      2,536   6.2% 
+  -------------------------------------------------
+  TOTAL           426,915            41,056        
+  -------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+------------------------------------------------------------------- 
+C:\Users\Aditya\.stm32cubemx\network_output\network_data_params.h   
+C:\Users\Aditya\.stm32cubemx\network_output\network_data_params.c   
+C:\Users\Aditya\.stm32cubemx\network_output\network_data.h          
+C:\Users\Aditya\.stm32cubemx\network_output\network_data.c          
+C:\Users\Aditya\.stm32cubemx\network_output\network_config.h        
+C:\Users\Aditya\.stm32cubemx\network_output\network.h               
+C:\Users\Aditya\.stm32cubemx\network_output\network.c               
